@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* ── Custom breakpoint: xs = 480px ──────────────────────────────────────── */
+@custom-media --xs (min-width: 480px);
+
+/* Tailwind v4 theme extension for the xs breakpoint */
+@theme {
+  --breakpoint-xs: 480px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #f7f3ee;
+    color: #1f2937;
+    touch-action: manipulation;
+    /* Prevent Android pull-to-refresh and iOS elastic bounce while drawing */
+    overscroll-behavior: none;
+    /* Safe-area padding for edge-to-edge StatusBar overlay on Android/iOS */
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Ensure all interactive tap targets are at least 44×44px on touch devices */
+  @media (pointer: coarse) {
+    button, a, [role="button"] {
+      min-height: 36px;
+    }
+  }
+}
+
+/* ── Splash-to-app fade-in transition ──────────────────────────────────────── */
+/* #root starts invisible; fades in over 400ms after React mounts, eliminating  */
+/* the abrupt white flash between the native splash screen and the React shell.  */
+@keyframes appFadeIn {
+  from { opacity: 0; transform: scale(0.995); }
+  to   { opacity: 1; transform: scale(1); }
+}
+#root {
+  animation: appFadeIn 400ms ease-out both;
+}
+
+/* Washi Paper & Calligraphy Theme Backgrounds */
+.bg-washi {
+  background-color: #fbf7ee;
+  background-image: radial-gradient(#d4c5b2 0.75px, transparent 0.75px), radial-gradient(#d4c5b2 0.75px, #fbf7ee 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.bg-slate-zen {
+  background-color: #0f172a;
+  background-image: radial-gradient(#334155 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-echizen-washi {
+  background-color: #f7f1e3;
+  background-image: 
+    radial-gradient(#d4af37 0.9px, transparent 0.9px),
+    radial-gradient(#bfa15f 0.6px, transparent 0.6px),
+    radial-gradient(#d5c3aa 1px, #f7f1e3 1px);
+  background-size: 48px 48px, 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px, 18px 18px;
+}
+
+.bg-torinoko {
+  background-color: #faf5ea;
+  background-image: radial-gradient(#dfd4c0 0.8px, transparent 0.8px);
+  background-size: 28px 28px;
+}
+
+.bg-gasenshi {
+  background-color: #f5f4ef;
+  background-image: 
+    radial-gradient(#cfc8b8 0.9px, transparent 0.9px),
+    radial-gradient(#d8d2c4 1.1px, transparent 1.1px);
+  background-size: 20px 20px, 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.bg-shikkoku-lacquer {
+  background-color: #0c0a09;
+  background-image: 
+    radial-gradient(#292524 1px, transparent 1px),
+    radial-gradient(#d4af37 0.5px, transparent 0.5px);
+  background-size: 32px 32px, 64px 64px;
+  background-position: 0 0, 32px 32px;
+}
+
+.bg-gold-leaf {
+  background-color: #fffbeb;
+  background-image: radial-gradient(#f59e0b 0.8px, transparent 0.8px), radial-gradient(#d97706 0.8px, #fffbeb 0.8px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.bg-indigo-dye {
+  background-color: #0f172a;
+  background-image: radial-gradient(#1e3a8a 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-crimson-lacquer {
+  background-color: #450a0a;
+  background-image: radial-gradient(#991b1b 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-pure-white {
+  background-color: #ffffff;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Custom Scrollbar for Kanji List */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 120, 60, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 120, 60, 0.6);
+}
+
+/* Zen BGM Player — Equalizer Bar Animations */
+@keyframes eqBar1 {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+@keyframes eqBar2 {
+  0%, 100% { height: 10px; }
+  50% { height: 5px; }
+}
+@keyframes eqBar3 {
+  0%, 100% { height: 6px; }
+  50% { height: 16px; }
+}
+
+.animate-eq-bar1 {
+  animation: eqBar1 0.45s ease-in-out infinite;
+}
+.animate-eq-bar2 {
+  animation: eqBar2 0.55s ease-in-out infinite;
+}
+.animate-eq-bar3 {
+  animation: eqBar3 0.35s ease-in-out infinite;
+}
+
+/* Zen BGM Panel Slide-Up */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Traditional Japanese Atelier Aesthetic Suite (日本の伝統美・書道スタジオ)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Tokonoma Canvas Frame & Gold Foil Fukurin (覆輪) ─────────────────── */
+.tokonoma-canvas-mount {
+  box-shadow: 
+    0 12px 36px -4px rgba(45, 26, 12, 0.16),
+    0 24px 60px -12px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(180, 130, 60, 0.28);
+}
+.dark .tokonoma-canvas-mount {
+  box-shadow: 
+    0 16px 50px -4px rgba(0, 0, 0, 0.75),
+    0 0 35px 2px rgba(212, 175, 55, 0.08),
+    0 0 0 1.5px rgba(212, 175, 55, 0.35);
+}
+
+/* Gold Bevel Inset Rim (覆輪) inside canvas corners */
+.fukurin-gold-rim {
+  box-shadow: 
+    inset 0 0 0 1.5px rgba(212, 175, 55, 0.50),
+    inset 0 0 14px rgba(212, 175, 55, 0.14);
+}
+
+/* ── 2. Washi-Laminated Glass Panels (和紙硝子) ──────────────────────────── */
+.washi-panel {
+  background-color: rgba(251, 247, 238, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(140, 90, 40, 0.14);
+  box-shadow: 0 4px 20px -2px rgba(60, 40, 20, 0.06);
+}
+.dark .washi-panel {
+  background-color: rgba(20, 18, 16, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.20);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.55);
+}
+
+/* ── 3. Suzuri Inkstone Basin Finish (硯石・黒漆) ───────────────────────── */
+.suzuri-dock {
+  background: radial-gradient(circle at top left, #282420, #131110 85%);
+  border: 1px solid rgba(180, 130, 60, 0.35);
+  box-shadow: 
+    0 16px 48px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* ── 4. Authentic Vermilion Hanko Stamp Bleed (印泥の染み) ─────────────────── */
+.hanko-stamp-ink {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 1.5px rgba(194, 54, 22, 0.30));
+}
+.dark .hanko-stamp-ink {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 2px 8px rgba(239, 68, 68, 0.45));
+}
+
+/* ── 5. Card Sumi Soak Hover (墨染めの余白) ────────────────────────────── */
+.kanji-card-interactive {
+  transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.kanji-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(180, 83, 9, 0.50);
+  box-shadow: 0 8px 24px -4px rgba(180, 83, 9, 0.14);
+}
+.dark .kanji-card-interactive:hover {
+  border-color: rgba(212, 175, 55, 0.50);
+  box-shadow: 0 8px 28px -4px rgba(212, 175, 55, 0.16);
+}
+
+/* ── 6. Ma (間) Spacing & Classical Typography ───────────────────────────── */
+.font-ma-spaced {
+  letter-spacing: 0.16em;
+}
+
+
