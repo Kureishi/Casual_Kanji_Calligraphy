@@ -1373,11 +1373,11 @@ export default function CalligraphyCanvas({
       }
       ref={containerRef}
     >
-      {/* Top Canvas Controls Bar — auto-hides after 2 s of drawing, tap canvas edge to restore */}
+      {/* Top Canvas Controls Bar — auto-hides visually after 2 s of drawing without shifting canvas layout */}
       <div
         className={`flex flex-wrap items-center justify-between w-full mb-3 px-2 gap-2 text-sm transition-all duration-500 ${
           isZenFocusMode ? 'max-w-4xl p-2.5 rounded-2xl bg-white/10 border border-white/15 text-white backdrop-blur-md' : 'max-w-[680px]'
-        } ${!isToolbarVisible && !isZenFocusMode ? 'opacity-0 pointer-events-none -translate-y-2 h-0 mb-0 overflow-hidden' : 'opacity-100'}`}
+        } ${!isToolbarVisible && !isZenFocusMode ? 'opacity-0 pointer-events-none -translate-y-2' : 'opacity-100'}`}
         onPointerDown={() => { if (!isToolbarVisible) setIsToolbarVisible(true); }}
       >
         <div className="flex items-center gap-2">
